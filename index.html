@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banking Dashboard</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #eeeeee;
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 463px;
+      min-height: 100vh;
+      background: #797373;
+      border-radius: 0 0 48px 48px;
+      padding: 13px 26px 30px;
+      color: #ffffff;
+    }
+
+    /* HEADER */
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-left: 14px;
+      margin-bottom: 16px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      border-radius: 50%;
+      background: #68686d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      color: #f2f2f2;
+    }
+
+    .welcome {
+      color: #080808;
+    }
+
+    .welcome h1 {
+      font-size: 19px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .welcome p {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      letter-spacing: 0.3px;
+    }
+
+    /* BALANCE CARD */
+
+    .balance-card {
+      height: 110px;
+      background: #3e3a3b;
+      border-radius: 13px;
+      padding: 13px 12px;
+      position: relative;
+      margin-bottom: 58px;
+    }
+
+    .balance-label {
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .balance {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      font-weight: 400;
+    }
+
+    .card-number {
+      position: absolute;
+      left: 42px;
+      bottom: 8px;
+      font-size: 8px;
+    }
+
+    .monthly-change {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      font-size: 9px;
+    }
+
+    /* ACTIONS */
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 27px;
+      margin-bottom: 45px;
+    }
+
+    .action-btn {
+      height: 77px;
+      border: none;
+      border-radius: 12px;
+      background: #8d7b7d;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .action-btn:hover {
+      background: #9b888a;
+    }
+
+    .action-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ACTIVITY */
+
+    .activity-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .activity-header h2 {
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    .see-all {
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      font-size: 18px;
+      font-style: italic;
+      cursor: pointer;
+    }
+
+    .activity-list {
+      padding-left: 12px;
+    }
+
+    .activity-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 22px;
+    }
+
+    .activity-info {
+      max-width: 70%;
+    }
+
+    .activity-info h3,
+    .activity-info p {
+      font-size: 19px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .amount {
+      font-size: 20px;
+      white-space: nowrap;
+      margin-left: 12px;
+    }
+
+    /* MODAL */
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 10;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 360px;
+      background: #ffffff;
+      color: #222222;
+      border-radius: 18px;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .modal h2 {
+      margin-bottom: 10px;
+    }
+
+    .modal p {
+      color: #666666;
+      margin-bottom: 20px;
+    }
+
+    .close-btn {
+      border: none;
+      background: #797373;
+      color: #ffffff;
+      padding: 11px 25px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 400px) {
+      .app {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .actions {
+        gap: 12px;
+      }
+
+      .action-btn {
+        height: 70px;
+        font-size: 16px;
+      }
+
+      .activity-info h3,
+      .activity-info p {
+        font-size: 17px;
+      }
+
+      .amount {
+        font-size: 17px;
+      }
+    }
+
+    @media (min-width: 464px) {
+      body {
+        padding: 20px 0;
+      }
+
+      .app {
+        min-height: 699px;
+        border-radius: 48px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="app">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="avatar">JD</div>
+
+      <div class="welcome">
+        <h1>Good Morning</h1>
+        <p>Jordan Dale</p>
+      </div>
+    </header>
+
+    <!-- BALANCE -->
+    <section class="balance-card">
+      <p class="balance-label">Total balance</p>
+      <h2 class="balance">$24,318.92</h2>
+
+      <span class="card-number">.....3134</span>
+      <span class="monthly-change">+2.4% this month</span>
+    </section>
+
+    <!-- ACTION BUTTONS -->
+    <section class="actions">
+      <button class="action-btn" data-action="Send">Send</button>
+      <button class="action-btn" data-action="Request">Request</button>
+      <button class="action-btn" data-action="Top up">Top up</button>
+      <button class="action-btn" data-action="More">More</button>
+    </section>
+
+    <!-- RECENT ACTIVITY -->
+    <section class="activity">
+
+      <div class="activity-header">
+        <h2>Recent activity</h2>
+        <button class="see-all">See all</button>
+      </div>
+
+      <div class="activity-list">
+
+        <article class="activity-item">
+          <div class="activity-info">
+            <h3>Spotify</h3>
+            <p>Subscription</p>
+          </div>
+
+          <span class="amount">-$10.99</span>
+        </article>
+
+        <article class="activity-item">
+          <div class="activity-info">
+            <h3>Payroll deposit</h3>
+            <p>Acme Corp</p>
+          </div>
+
+          <span class="amount">+$3,240.00</span>
+        </article>
+
+        <article class="activity-item">
+          <div class="activity-info">
+            <h3>Blue Bottle Coffee</h3>
+            <p>Groceries</p>
+          </div>
+
+          <span class="amount">-$6.40</span>
+        </article>
+
+        <article class="activity-item">
+          <div class="activity-info">
+            <h3>Rent</h3>
+            <p>Housing</p>
+          </div>
+
+          <span class="amount">-$1,850.00</span>
+        </article>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <h2 id="modalTitle">Action</h2>
+      <p id="modalText">Banking action selected.</p>
+      <button class="close-btn" id="closeModal">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const actionButtons = document.querySelectorAll(".action-btn");
+    const modalOverlay = document.getElementById("modalOverlay");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalText = document.getElementById("modalText");
+    const closeModal = document.getElementById("closeModal");
+    const seeAllButton = document.querySelector(".see-all");
+
+    actionButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const action = button.dataset.action;
+
+        modalTitle.textContent = action;
+        modalText.textContent =
+          `You selected the "${action}" banking option.`;
+
+        modalOverlay.classList.add("active");
+      });
+    });
+
+    seeAllButton.addEventListener("click", () => {
+      modalTitle.textContent = "Recent Activity";
+      modalText.textContent =
+        "All banking transactions would be displayed here.";
+
+      modalOverlay.classList.add("active");
+    });
+
+    closeModal.addEventListener("click", () => {
+      modalOverlay.classList.remove("active");
+    });
+
+    modalOverlay.addEventListener("click", (event) => {
+      if (event.target === modalOverlay) {
+        modalOverlay.classList.remove("active");
+      }
+    });
+  </script>
+
+</body>
+</html>
